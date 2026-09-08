@@ -1,10 +1,4 @@
-# Paper Summary
-
-## Title / citation
-
 **Multi-TRP Assisted UAV Detection in 3GPP 5G-Advanced ISAC Network**  
-Neeraj Varshney, Steve Blandino, Jian Wang, Anuraag Bodi, Camillo Gentile, and Nada Golmie.  
-arXiv:2604.26113v2, 7 pages. DOI: <https://doi.org/10.48550/arXiv.2604.26113>
 
 ## High-level summary
 
@@ -12,7 +6,8 @@ The paper studies how multiple transmission-reception points (TRPs) in a 3GPP 5G
 
 ## Problem addressed
 
-A single TRP has limited angular coverage and can suffer from blockage or an unfavorable observation geometry. These limitations are especially important for three-dimensional UAV detection, where reliable horizontal position, altitude, and velocity estimates are needed.
+A single TRP has limited angular coverage and can suffer from blockage or an unfavorable observation geometry. 
+These limitations are especially important for three-dimensional UAV detection, where reliable horizontal position, altitude, and velocity estimates are needed.
 
 ## Proposed approach / system concept
 
