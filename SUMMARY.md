@@ -2,37 +2,97 @@
 
 ## High-level summary
 
-The paper studies how multiple transmission-reception points (TRPs) in a 3GPP 5G-Advanced integrated sensing and communications (ISAC) network can improve the detection and localization of unmanned aerial vehicles (UAVs). It presents a multi-TRP sensing and fusion concept and evaluates it in a system-level 3GPP NR scenario. The reported results show that cooperation among TRPs can substantially reduce missed detections and false alarms while improving position and velocity estimates.
+This paper investigates multi-TRP (transmission-reception point) assisted unmanned aerial vehicle (UAV) detection in a 3GPP 5G-Advanced integrated sensing and communications (ISAC) network. The study proposes a cooperative sensing framework where multiple TRPs collaborate to enhance detection reliability, localization accuracy, and velocity estimation of UAVs. The research demonstrates that multi-TRP fusion significantly improves performance compared to single-TRP detection and can meet 3GPP sensing performance targets for UAV detection.
 
 ## Problem addressed
 
-A single TRP has limited angular coverage and can suffer from blockage or an unfavorable observation geometry. 
-These limitations are especially important for three-dimensional UAV detection, where reliable horizontal position, altitude, and velocity estimates are needed.
+A single TRP has significant limitations for UAV detection:
+- **Limited angular coverage**: A single TRP has restricted field-of-view
+- **Blockage and shadowing**: Physical obstructions limit line-of-sight
+- **Unfavorable observation geometry**: Angle at which UAV is observed affects measurement quality and accuracy
+- **Three-dimensional localization challenges**: Reliable estimates of horizontal position, altitude, and velocity are difficult from a single vantage point
+- **Missed detections and false alarms**: Single TRP systems have higher rates of detection errors
 
 ## Proposed approach / system concept
 
-- A multi-TRP monostatic sensing framework based on 3GPP NR and a CP-OFDM sensing waveform.
-- A seven-site hexagonal macro-cell layout with three 120-degree sectors per site, for 21 TRPs in total.
-- Co-located transmit and receive uniform rectangular antenna arrays at each TRP.
-- Per-TRP processing consisting of channel estimation, range and Doppler processing, static-clutter suppression, CFAR detection, and angle estimation.
-- Fusion of detections through spatial clustering and a voting threshold requiring support from multiple distinct TRPs.
-- Position estimation using SNR-weighted averaging and velocity estimation from the TRPs' radial-velocity measurements.
+### Network Architecture
+- **Multi-TRP monostatic sensing framework** based on 3GPP NR specifications
+- **Seven-site hexagonal macro-cell layout** with three 120-degree sectors per site, resulting in **21 TRPs total**
+- **Co-located transmit and receive uniform rectangular antenna arrays** at each TRP
+
+### Signal Processing
+- **CP-OFDM sensing waveform** compatible with 3GPP NR
+- **Per-TRP processing pipeline**:
+  - Channel estimation
+  - Range and Doppler processing
+  - Static-clutter suppression
+  - CFAR (Constant False Alarm Rate) detection
+  - Angle-of-arrival (AoA) estimation
+
+### Detection Fusion Strategy
+- **Spatial clustering** to group detections from multiple TRPs
+- **Voting threshold mechanism** requiring support from multiple distinct TRPs
+- **Position estimation** using SNR-weighted averaging
+- **Velocity estimation** from TRPs' radial-velocity measurements
 
 ## Main takeaways / contributions
 
-- Multi-TRP assistance improves detection reliability compared with relying on an individual TRP.
-- The study reports that a voting threshold of two TRPs is effective, while using the three strongest TRPs provides a useful velocity-accuracy trade-off.
-- In the evaluated setting, the assisted results are reported as meeting the cited 3GPP targets for horizontal and vertical position error, velocity error, missed-detection probability, and false-alarm probability.
-- Adding more TRPs does not necessarily provide proportional gains because signal-to-noise ratio and geometry affect the quality of the fused estimate.
+1. **Multi-TRP Cooperation Improves Reliability**: Multi-TRP fusion significantly outperforms single-TRP detection, especially for objects in challenging geometries or shadowed regions
+
+2. **Optimal Voting Threshold**: A voting threshold of **two TRPs** is found to be effective for requiring cooperative detection support
+
+3. **Velocity-Accuracy Trade-off**: Using the **three strongest TRPs** provides a useful balance between velocity estimation accuracy and computational efficiency
+
+4. **3GPP Compliance**: In the evaluated setting, multi-TRP assisted results meet cited 3GPP targets for:
+   - Horizontal position error
+   - Vertical position error (altitude)
+   - Velocity error
+   - Missed-detection probability
+   - False-alarm probability
+
+5. **Diminishing Gains with More TRPs**: Adding additional TRPs does not necessarily provide proportional performance improvements due to:
+   - Signal-to-noise ratio (SNR) limitations
+   - Observation geometry constraints
+   - Measurement quality degradation with weaker TRPs
 
 ## Practical implications / use cases
 
-The concept could support network-based UAV awareness, airspace monitoring, and safety or security functions in areas covered by 5G-Advanced ISAC infrastructure. Reusing multiple cellular TRPs for sensing may improve coverage and robustness without requiring a separate sensing-only network.
+- **Network-based UAV Awareness**: Leveraging cellular infrastructure for continuous airspace monitoring
+- **Airspace Monitoring**: Real-time detection and tracking of UAVs in controlled airspace
+- **Safety and Security Functions**: Detecting unauthorized or rogue UAVs in areas covered by 5G-Advanced ISAC infrastructure
+- **Spectrum Efficiency**: Reusing multiple cellular TRPs for sensing without dedicated infrastructure
+- **Integrated Sensing and Communication**: Simultaneous communication and sensing from the same network infrastructure
 
 ## Limitations / open questions
 
-- The results are based on the paper's modeled 3GPP NR system-level scenario and assumptions; performance in deployments with different layouts, clutter, mobility, or synchronization conditions remains to be established.
-- The paper's evaluation does not by itself demonstrate real-world flight trials or deployment-scale implementation.
-- Further work is needed to understand scalability, computational and signaling costs, and the applicability of the approach to future 6G systems.
+1. **Simulation-Based Evaluation**: Results are based on modeled 3GPP NR system-level scenarios; real-world performance in deployments with different layouts, clutter characteristics, mobility patterns, or synchronization conditions remains to be validated
 
-This summary is based on the PDF metadata and the text and results visible in the repository copy; it is not a substitute for the full paper.
+2. **No Flight Trials**: The paper's evaluation does not include real-world flight trials or deployment-scale implementation demonstrations
+
+3. **Scalability Concerns**: 
+   - Computational complexity of multi-TRP fusion
+   - Signaling overhead for coordination between TRPs
+   - Impact of increasing number of TRPs on performance
+
+4. **Future Directions**:
+   - Applicability to 6G systems and beyond
+   - Performance under non-ideal synchronization conditions
+   - Handling of dynamic TRP configurations
+   - Robustness to TRP failures or service degradation
+
+## Key Technical Specifications
+
+- **Standard**: 3GPP NR (New Radio)
+- **Waveform**: CP-OFDM (Cyclic Prefix OFDM)
+- **Sensing Type**: Monostatic (co-located transmit and receive)
+- **Array Type**: Uniform Rectangular Arrays (URA)
+- **Target**: Unmanned Aerial Vehicles (UAVs)
+- **Network Layout**: Hexagonal macro-cell configuration (21 TRPs)
+
+## Related References
+
+This work contributes to the emerging field of integrated sensing and communications (ISAC) within 3GPP standards, addressing cooperative multi-node sensing architectures for next-generation wireless networks.
+
+---
+
+*This summary is based on the PDF content and text visible in the repository. It is not a substitute for the full paper. For complete technical details, please refer to the full PDF document: "Multi-TRP Assisted UAV Detection with ISAC.pdf"*
